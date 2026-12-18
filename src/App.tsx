@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { BassPulse } from './components/ui/BassPulse';
-import { DancingCharacter } from './components/ui/DancingCharacter';
 import { PlayerBar } from './components/ui/PlayerBar';
 import { TopBar } from './components/ui/TopBar';
 import { UploadZone } from './components/ui/UploadZone';
@@ -76,8 +75,6 @@ export default function App() {
       ) : (
         <UploadZone onFile={(file) => void load(file)} error={audio.error} />
       )}
-
-      {audio.track?.mood && <DancingCharacter engine={audio.engine} mood={audio.track.mood} />}
 
       {audio.track && audio.error && (
         <div className="pointer-events-none absolute left-1/2 top-24 z-30 -translate-x-1/2 rounded-full border border-rose-300/20 bg-rose-500/10 px-4 py-2 text-[12px] text-rose-200/90 backdrop-blur-xl">
