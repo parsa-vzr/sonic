@@ -13,10 +13,12 @@ Drop an audio file anywhere on the page (or use the file picker). Playback, seek
 ## Structure
 
 - `src/audio/AudioEngine.ts` — Web Audio graph, playback, per-frame analyser sampling.
-- `src/audio/analysis.worker.ts` — off-thread waveform peaks, tempo and key detection.
+- `src/audio/analysis.worker.ts` — off-thread waveform peaks, tempo, key, energy/brightness and mood detection.
 - `src/hooks/useAudio.ts` — engine lifecycle and throttled UI state.
-- `src/scene/` — Canvas, orbiting sculpture, dust field and per-frame audio sampler.
+- `src/scene/` — Canvas, orbiting sculpture, expanding beat shockwaves, dust field and per-frame audio sampler.
 - `src/scene/shaders/liquid.ts` — GPU vertex deformation, iridescent chrome and glow shaders.
+- `src/scene/ReactiveWorld.tsx` + `shaders/world.ts` — mood-tinted audio-reactive nebula wallpaper with stars and beat rings.
+- `src/components/ui/DancingCharacter.tsx` — beat-driven cartoon dancers: a phonk demon, a neon cat and a dream slime.
 - `src/components/ui/` — upload, transport, waveform and status UI.
 
 ## Performance notes
@@ -25,3 +27,4 @@ Drop an audio file anywhere on the page (or use the file picker). Playback, seek
 - Deformation, normals, reflection and iridescence are computed entirely in GLSL; geometries, materials and uniforms are created once and reused.
 - Decoding and track analysis run off the main thread (native `decodeAudioData` + module worker).
 - Device pixel ratio is capped, and a CSS orb fallback is shown when WebGL is unavailable.
+- Dancers animate by writing transforms directly to DOM/SVG nodes in a RAF loop — no React renders per beat.
