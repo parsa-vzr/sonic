@@ -34,7 +34,7 @@ canvas {
 .volume-slider::-webkit-slider-runnable-track {
   height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(103, 232, 249, 0.85), rgba(167, 139, 250, 0.85));
+  background: linear-gradient(90deg, rgba(103, 232, 249, 0.85), rgba(251, 113, 133, 0.85));
 }
 
 .volume-slider::-webkit-slider-thumb {
@@ -45,13 +45,13 @@ canvas {
   margin-top: -4px;
   border-radius: 9999px;
   background: #fff;
-  box-shadow: 0 0 10px 2px rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 10px 2px rgba(251, 113, 133, 0.65);
 }
 
 .volume-slider::-moz-range-track {
   height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(103, 232, 249, 0.85), rgba(167, 139, 250, 0.85));
+  background: linear-gradient(90deg, rgba(103, 232, 249, 0.85), rgba(251, 113, 133, 0.85));
 }
 
 .volume-slider::-moz-range-thumb {
@@ -60,9 +60,9 @@ canvas {
   border: 0;
   border-radius: 9999px;
   background: #fff;
-  box-shadow: 0 0 10px 2px rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 10px 2px rgba(251, 113, 133, 0.65);
 }
 
 ::selection {
-  background: rgba(167, 139, 250, 0.35);
+  background: rgba(251, 113, 133, 0.35);
 }

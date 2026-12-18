@@ -44,7 +44,7 @@ export function PlayerBar({
               type="button"
               onClick={onToggle}
               aria-label={isPlaying ? 'Pause' : 'Play'}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-violet-400/30 to-cyan-300/20 text-white shadow-[0_0_26px_-8px_rgba(150,110,255,0.9)] transition-transform duration-200 hover:scale-105 active:scale-95"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-rose-400/30 to-cyan-300/20 text-white shadow-[0_0_26px_-8px_rgba(244,63,94,0.9)] transition-transform duration-200 hover:scale-105 active:scale-95"
             >
               {isPlaying ? <PauseIcon /> : <PlayIcon className="ml-0.5 h-4 w-4" />}
             </button>

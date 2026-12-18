@@ -21,7 +21,7 @@ function Demon({ parts }: { parts: MutableRefObject<Parts> }) {
     <svg viewBox="0 0 120 120" className="h-full w-full overflow-visible">
       <path d="M90 90 Q112 92 108 72" fill="none" stroke="#2a0716" strokeWidth="8" strokeLinecap="round" />
       <path d="M108 72 l10 -10 -2 16 Z" fill="#ff4d6d" stroke="#2a0716" strokeWidth="2" />
-      <path d="M38 70 L16 52 L34 84 Z M82 70 L104 52 L86 84 Z" fill="#7c3aed" stroke="#2a0716" strokeWidth="2.5" />
+      <path d="M38 70 L16 52 L34 84 Z M82 70 L104 52 L86 84 Z" fill="#dc2626" stroke="#2a0716" strokeWidth="2.5" />
       <g ref={(element) => (parts.current.armL = element)}>
         <path d="M42 68 L26 84" stroke="#2a0716" strokeWidth="12" strokeLinecap="round" />
         <path d="M42 68 L26 84" stroke="#ff4d6d" strokeWidth="7" strokeLinecap="round" />
@@ -54,16 +54,16 @@ function Cat({ parts }: { parts: MutableRefObject<Parts> }) {
       <path d="M92 92 Q112 88 104 68" fill="none" stroke="#2a0716" strokeWidth="8" strokeLinecap="round" />
       <g ref={(element) => (parts.current.armL = element)}>
         <path d="M43 70 L27 86" stroke="#2a0716" strokeWidth="12" strokeLinecap="round" />
-        <path d="M43 70 L27 86" stroke="#a78bfa" strokeWidth="7" strokeLinecap="round" />
+        <path d="M43 70 L27 86" stroke="#fb7185" strokeWidth="7" strokeLinecap="round" />
       </g>
       <g ref={(element) => (parts.current.armR = element)}>
         <path d="M77 70 L93 86" stroke="#2a0716" strokeWidth="12" strokeLinecap="round" />
-        <path d="M77 70 L93 86" stroke="#a78bfa" strokeWidth="7" strokeLinecap="round" />
+        <path d="M77 70 L93 86" stroke="#fb7185" strokeWidth="7" strokeLinecap="round" />
       </g>
-      <path d="M43 64 h34 l5 36 h-44 Z" fill="#a78bfa" stroke="#2a0716" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M43 64 h34 l5 36 h-44 Z" fill="#fb7185" stroke="#2a0716" strokeWidth="3" strokeLinejoin="round" />
       <g ref={(element) => (parts.current.body = element)}>
-        <path d="M36 34 L32 12 L52 26 Z M84 34 L88 12 L68 26 Z" fill="#a78bfa" stroke="#2a0716" strokeWidth="3" strokeLinejoin="round" />
-        <circle cx="60" cy="48" r="27" fill="#a78bfa" stroke="#2a0716" strokeWidth="3" />
+        <path d="M36 34 L32 12 L52 26 Z M84 34 L88 12 L68 26 Z" fill="#fb7185" stroke="#2a0716" strokeWidth="3" strokeLinejoin="round" />
+        <circle cx="60" cy="48" r="27" fill="#fb7185" stroke="#2a0716" strokeWidth="3" />
         <g ref={(element) => (parts.current.eyes = element)}>
           <rect x="39" y="40" width="42" height="16" rx="7" fill="#12101f" stroke="#2a0716" strokeWidth="2" />
           <path d="M44 44 h13 M64 44 h13" stroke="#67e8f9" strokeWidth="3" strokeLinecap="round" />
@@ -89,7 +89,7 @@ function Slime({ parts }: { parts: MutableRefObject<Parts> }) {
       <g ref={(element) => (parts.current.body = element)}>
         <path
           d="M20 92 Q15 52 40 36 Q60 22 80 36 Q105 52 100 92 Q99 104 84 104 L36 104 Q21 104 20 92 Z"
-          fill="#a5b4fc"
+          fill="#fda4af"
           stroke="#2a0716"
           strokeWidth="3"
         />

@@ -3,8 +3,8 @@ export function TopBar({ analyzing }: { analyzing: boolean }) {
     <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between px-5 py-5 sm:px-9 sm:py-7">
       <div className="animate-fade-in flex items-center gap-3">
         <span className="relative flex h-7 w-7 items-center justify-center">
-          <span className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-300 via-violet-500 to-fuchsia-600 opacity-70 blur-[6px]" />
-          <span className="relative h-2 w-2 rounded-full bg-white shadow-[0_0_12px_3px_rgba(160,130,255,0.7)]" />
+          <span className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-300 via-rose-500 to-red-600 opacity-70 blur-[6px]" />
+          <span className="relative h-2 w-2 rounded-full bg-white shadow-[0_0_12px_3px_rgba(255,90,110,0.7)]" />
         </span>
         <div className="leading-none">
           <div className="text-[15px] font-semibold tracking-[0.34em] text-white/90">SONIC</div>

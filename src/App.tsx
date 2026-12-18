@@ -51,7 +51,7 @@ export default function App() {
 
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden bg-ink text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_38%,rgba(64,36,140,0.34),transparent_58%),radial-gradient(ellipse_at_82%_88%,rgba(10,86,128,0.2),transparent_55%),radial-gradient(ellipse_at_12%_92%,rgba(120,24,110,0.14),transparent_50%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_38%,rgba(150,32,56,0.32),transparent_58%),radial-gradient(ellipse_at_82%_88%,rgba(10,86,128,0.2),transparent_55%),radial-gradient(ellipse_at_12%_92%,rgba(170,28,44,0.14),transparent_50%)]" />
 
       <Scene engine={audio.engine} mood={audio.track?.mood ?? null} />
       <BassPulse engine={audio.engine} />
@@ -87,7 +87,7 @@ export default function App() {
 
       {dragging && (
         <div className="pointer-events-none absolute inset-0 z-40 grid place-items-center bg-ink/75 backdrop-blur-md">
-          <div className="rounded-3xl border border-dashed border-violet-300/40 px-16 py-14 text-center">
+          <div className="rounded-3xl border border-dashed border-rose-300/40 px-16 py-14 text-center">
             <div className="text-lg font-medium tracking-tight text-white/90">Drop to visualize</div>
             <div className="mt-2 text-[11px] uppercase tracking-[0.24em] text-white/35">
               Release your audio file

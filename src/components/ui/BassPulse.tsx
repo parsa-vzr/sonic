@@ -36,11 +36,11 @@ export function BassPulse({ engine }: { engine: AudioEngine }) {
     <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
       <div
         ref={bloom}
-        className="absolute inset-[-25%] bg-[radial-gradient(circle_at_50%_48%,rgba(168,85,247,0.18),rgba(34,211,238,0.07)_35%,transparent_68%)] mix-blend-screen opacity-0"
+        className="absolute inset-[-25%] bg-[radial-gradient(circle_at_50%_48%,rgba(244,63,94,0.18),rgba(34,211,238,0.07)_35%,transparent_68%)] mix-blend-screen opacity-0"
       />
       <div
         ref={ring}
-        className="absolute left-1/2 top-1/2 h-[72vmin] w-[72vmin] rounded-full border border-fuchsia-300/45 opacity-0 mix-blend-screen"
+        className="absolute left-1/2 top-1/2 h-[72vmin] w-[72vmin] rounded-full border border-rose-300/45 opacity-0 mix-blend-screen"
       />
     </div>
   );

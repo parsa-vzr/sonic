@@ -40,8 +40,8 @@ export function Waveform({ peaks, progress, onSeek }: WaveformProps) {
 
     const gradient = ctx.createLinearGradient(0, 0, size.width, 0);
     gradient.addColorStop(0, '#67e8f9');
-    gradient.addColorStop(0.5, '#a78bfa');
-    gradient.addColorStop(1, '#f472b6');
+    gradient.addColorStop(0.5, '#fb7185');
+    gradient.addColorStop(1, '#f43f5e');
     const barWidth = size.width / BARS;
     const center = size.height / 2;
 
@@ -54,7 +54,7 @@ export function Waveform({ peaks, progress, onSeek }: WaveformProps) {
 
     const playhead = clamp(progress, 0, 1) * size.width;
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.shadowColor = 'rgba(167,139,250,0.9)';
+    ctx.shadowColor = 'rgba(251,113,133,0.9)';
     ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.arc(playhead, center, 2.6, 0, Math.PI * 2);
