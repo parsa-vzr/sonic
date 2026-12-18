@@ -6,10 +6,10 @@ import type { Mood } from '../types';
 import { worldFragment, worldVertex } from './shaders/world';
 
 const PALETTES: Record<Mood | 'idle', [string, string, string]> = {
-  idle: ['#160c33', '#6d28d9', '#22d3ee'],
-  phonk: ['#2a0518', '#ff2d78', '#a855f7'],
-  neon: ['#07133f', '#22d3ee', '#8b5cf6'],
-  dream: ['#1a0f3d', '#f9a8d4', '#67e8f9'],
+  idle: ['#1a0710', '#dc2626', '#22d3ee'],
+  phonk: ['#2a0510', '#ff2d3d', '#ff6a3d'],
+  neon: ['#2a0812', '#ff3b57', '#22d3ee'],
+  dream: ['#25101a', '#fb7185', '#67e8f9'],
 };
 
 export function ReactiveWorld({ engine, mood }: { engine: AudioEngine; mood: Mood | null }) {

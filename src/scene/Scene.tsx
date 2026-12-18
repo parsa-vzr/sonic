@@ -21,7 +21,7 @@ function supportsWebGL(): boolean {
 function WebGLFallback() {
   return (
     <div className="absolute inset-0 grid place-items-center overflow-hidden">
-      <div className="animate-orb-drift h-[46vmin] w-[46vmin] rounded-full bg-[radial-gradient(circle_at_32%_28%,#7de9ff_0%,#6a4bff_28%,#a2178f_55%,#160b32_82%,#05050c_100%)] opacity-80 blur-[2px] shadow-[0_0_140px_40px_rgba(86,40,200,0.28)]" />
+      <div className="animate-orb-drift h-[46vmin] w-[46vmin] rounded-full bg-[radial-gradient(circle_at_32%_28%,#7de9ff_0%,#ff3b57_28%,#b91c3c_55%,#260a12_82%,#05050c_100%)] opacity-80 blur-[2px] shadow-[0_0_140px_40px_rgba(200,40,60,0.28)]" />
       <p className="absolute bottom-32 text-[10px] uppercase tracking-[0.28em] text-white/30">
         WebGL unavailable — static preview
       </p>

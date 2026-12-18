@@ -43,7 +43,7 @@ export function Shockwave({ engine }: { engine: AudioEngine }) {
             ref={(element) => {
               materials.current[i] = element;
             }}
-            color={i === 1 ? '#67e8f9' : '#c084fc'}
+            color={i === 1 ? '#67e8f9' : '#fb7185'}
             transparent
             opacity={0}
             blending={THREE.AdditiveBlending}

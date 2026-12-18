@@ -126,19 +126,19 @@ varying vec3 vWorldNormal;
 varying vec3 vWorldPos;
 varying float vDisplacement;
 
-// Procedural studio environment: deep indigo base, cyan sky, magenta strips.
+// Procedural studio environment: deep crimson base, cyan sky, red softboxes.
 vec3 environment(vec3 dir) {
   float y = dir.y;
-  vec3 col = vec3(0.012, 0.010, 0.035);
-  col = mix(col, vec3(0.24, 0.07, 0.55), smoothstep(-0.85, 0.15, y));
-  col = mix(col, vec3(0.05, 0.28, 0.82), smoothstep(-0.15, 0.62, y));
-  col = mix(col, vec3(0.16, 0.86, 0.98), smoothstep(0.48, 0.98, y) * 0.82);
+  vec3 col = vec3(0.028, 0.006, 0.014);
+  col = mix(col, vec3(0.55, 0.05, 0.16), smoothstep(-0.85, 0.15, y));
+  col = mix(col, vec3(0.92, 0.20, 0.22), smoothstep(-0.15, 0.62, y));
+  col = mix(col, vec3(0.16, 0.86, 0.98), smoothstep(0.48, 0.98, y) * 0.7);
 
   // Two broad studio softboxes keep the reflection liquid, not striped.
   float softboxA = pow(max(dot(dir, normalize(vec3(-0.35, 0.70, 0.55))), 0.0), 3.0);
   float softboxB = pow(max(dot(dir, normalize(vec3(0.72, 0.10, 0.62))), 0.0), 4.0);
-  col += vec3(0.42, 0.58, 1.00) * softboxA * 0.55;
-  col += vec3(0.92, 0.26, 0.82) * softboxB * 0.38;
+  col += vec3(0.42, 0.58, 1.00) * softboxA * 0.45;
+  col += vec3(1.00, 0.30, 0.32) * softboxB * 0.45;
   return col;
 }
 
@@ -166,19 +166,19 @@ void main() {
   vec3 rim  = normalize(vec3(0.88, -0.12, 0.42));
   vec3 back = normalize(vec3(0.05, 0.40, -0.92));
   col += vec3(0.68, 0.82, 1.00) * pow(max(dot(reflect(-key, N), V), 0.0), 38.0) * 1.4;
-  col += vec3(0.96, 0.38, 0.92) * pow(max(dot(reflect(-rim, N), V), 0.0), 24.0) * 0.95;
+  col += vec3(1.00, 0.42, 0.42) * pow(max(dot(reflect(-rim, N), V), 0.0), 24.0) * 0.95;
   col += vec3(0.26, 0.92, 1.00) * pow(max(dot(reflect(-back, N), V), 0.0), 30.0) * 0.75;
 
   float wrap = pow(clamp(dot(N, key) * 0.5 + 0.5, 0.0, 1.0), 3.0);
-  col += vec3(0.22, 0.08, 0.48) * wrap * 0.5;
+  col += vec3(0.45, 0.05, 0.12) * wrap * 0.5;
 
-  vec3 rimColor = mix(vec3(0.36, 0.12, 0.92), vec3(0.08, 0.92, 1.0), smoothstep(0.15, 1.0, fresnel));
+  vec3 rimColor = mix(vec3(1.00, 0.16, 0.28), vec3(0.08, 0.92, 1.0), smoothstep(0.15, 1.0, fresnel));
   col += rimColor * fresnel * (0.58 + uBeat * 1.15 + uLevel * 0.4);
   col += film * uTreble * 0.075;
   col += film * uBeat * 0.22 + film * uSub * 0.08;
-  col += vec3(0.34, 0.14, 0.82) * uBeat * 0.14;
+  col += vec3(0.95, 0.12, 0.25) * uBeat * 0.14;
   col += vec3(0.75, 0.88, 1.0) * uBeat * 0.09;
-  col += vec3(0.45, 0.20, 0.90) * uSub * 0.05;
+  col += vec3(1.00, 0.30, 0.35) * uSub * 0.05;
   col *= mix(0.68, 1.0, smoothstep(-0.28, 0.28, vDisplacement));
   col *= 1.0 + uSub * 0.1;
 
@@ -209,7 +209,7 @@ void main() {
   vec3 N = normalize(vWorldNormal);
   vec3 V = normalize(cameraPosition - vWorldPos);
   float fresnel = pow(1.0 - abs(dot(N, V)), 2.0);
-  vec3 tint = mix(vec3(0.30, 0.08, 0.85), vec3(0.05, 0.72, 1.0), fresnel + uPointer * 0.1);
+  vec3 tint = mix(vec3(0.95, 0.12, 0.25), vec3(0.05, 0.72, 1.0), fresnel + uPointer * 0.1);
   float intensity = 0.3 + uBeat * 0.55 + uLevel * 0.25;
   gl_FragColor = vec4(tint * intensity, fresnel * 0.4);
   #include <tonemapping_fragment>
