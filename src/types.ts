@@ -3,6 +3,7 @@ export type Mood = 'phonk' | 'neon' | 'dream';
 /** Mutable, per-frame audio state. Written once per frame, read by the GPU scene. */
 export interface AudioFrame {
   bass: number;
+  sub: number;
   mid: number;
   treble: number;
   level: number;

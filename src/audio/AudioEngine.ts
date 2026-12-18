@@ -17,10 +17,12 @@ export class AudioEngine {
   private startTime = 0;
   private beatCooldown = 0;
   private bassAverage = 0;
+  private previousBass = 0;
   private volume = 0.85;
 
   readonly frame: AudioFrame = {
     bass: 0,
+    sub: 0,
     mid: 0,
     treble: 0,
     level: 0,
@@ -42,7 +44,7 @@ export class AudioEngine {
       const ctx = new Ctor();
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 2048;
-      analyser.smoothingTimeConstant = 0.78;
+      analyser.smoothingTimeConstant = 0.68;
       analyser.minDecibels = -92;
       analyser.maxDecibels = -12;
 
@@ -141,8 +143,9 @@ export class AudioEngine {
 
   private resetFrame(): void {
     const f = this.frame;
-    f.bass = f.mid = f.treble = f.level = f.beat = 0;
+    f.bass = f.sub = f.mid = f.treble = f.level = f.beat = 0;
     this.bassAverage = 0;
+    this.previousBass = 0;
     this.beatCooldown = 0;
   }
 
@@ -163,6 +166,7 @@ export class AudioEngine {
       return sum / ((hi - lo + 1) * 255);
     };
 
+    const sub = band(20, 80);
     const bass = band(24, 220);
     const mid = band(220, 2200);
     const treble = band(2200, 11000);
@@ -174,19 +178,24 @@ export class AudioEngine {
     }
     const rms = Math.sqrt(sq / (f.time.length / 2));
 
-    const ease = Math.min(1, delta * 14);
+    const ease = Math.min(1, delta * 16);
+    f.sub += (sub - f.sub) * ease;
     f.bass += (bass - f.bass) * ease;
     f.mid += (mid - f.mid) * ease;
     f.treble += (treble - f.treble) * ease;
     f.level += (Math.min(1, rms * 2.4) - f.level) * ease;
 
-    this.bassAverage += (bass - this.bassAverage) * Math.min(1, delta * 1.8);
+    // Onset flux catches kicks even when the sub-bass is sustained, which is
+    // exactly how phonk and trap mixes behave.
+    const bassFlux = Math.max(0, bass - this.previousBass);
+    this.previousBass = bass;
+    this.bassAverage += (bass - this.bassAverage) * Math.min(1, delta * 1.2);
     this.beatCooldown -= delta;
-    if (bass > this.bassAverage * 1.28 && bass > 0.18 && this.beatCooldown <= 0) {
-      f.beat = 1;
-      this.beatCooldown = 0.19;
+    if (bassFlux > 0.022 && bass > this.bassAverage * 1.06 + 0.025 && this.beatCooldown <= 0) {
+      f.beat = Math.min(1.5, 0.65 + bassFlux * 4 + sub * 0.6);
+      this.beatCooldown = 0.11;
     }
-    f.beat = Math.max(0, f.beat - delta * 3);
+    f.beat = Math.max(0, f.beat - delta * 3.2);
   }
 
   dispose(): void {
