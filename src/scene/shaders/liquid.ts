@@ -66,17 +66,17 @@ ${noise}
 // Single displacement function reused for the centre and two tangent samples
 // so the normal stays perfectly smooth under deformation.
 float displace(vec3 dir, float t) {
-  float n1 = snoise(dir * 1.55 + vec3(0.0, t * 0.42, 0.0));
-  float n2 = snoise(dir * 3.40 + vec3(t * 0.31, 0.0, -t * 0.24));
-  float n3 = snoise(dir * 6.10 + vec3(-t * 0.62, t * 0.28, t * 0.19));
-  float ripple = sin(dir.y * 7.0 - t * 1.25 + n1 * 2.4);
+  float n1 = snoise(dir * 1.35 + vec3(0.0, t * 0.42, 0.0));
+  float n2 = snoise(dir * 2.60 + vec3(t * 0.31, 0.0, -t * 0.24));
+  float n3 = snoise(dir * 4.80 + vec3(-t * 0.62, t * 0.28, t * 0.19));
+  float ripple = sin(dir.y * 5.0 - t * 1.25 + n1 * 2.4);
 
-  float a1 = 0.075 + uBass * 0.12 + uBeat * 0.03;
-  float a2 = 0.022 + uMid * 0.05;
-  float a3 = 0.004 + uTreble * 0.012;
+  float a1 = 0.075 + uBass * 0.145 + uBeat * 0.05;
+  float a2 = 0.022 + uMid * 0.07;
+  float a3 = 0.004 + uTreble * 0.015;
   return n1 * a1 + n2 * a2 + n3 * a3
-       + ripple * (0.005 + uBeat * 0.012)
-       + uLevel * 0.022;
+       + ripple * (0.005 + uBeat * 0.02)
+       + uLevel * 0.035;
 }
 
 void main() {
@@ -169,10 +169,12 @@ void main() {
   col += vec3(0.22, 0.08, 0.48) * wrap * 0.5;
 
   vec3 rimColor = mix(vec3(0.36, 0.12, 0.92), vec3(0.08, 0.92, 1.0), smoothstep(0.15, 1.0, fresnel));
-  col += rimColor * fresnel * (0.58 + uBeat * 0.7 + uLevel * 0.3);
-  col += film * uTreble * 0.055;
-  col += vec3(0.34, 0.14, 0.82) * uBeat * 0.11;
-  col *= mix(0.72, 1.0, smoothstep(-0.28, 0.28, vDisplacement));
+  col += rimColor * fresnel * (0.58 + uBeat * 1.15 + uLevel * 0.4);
+  col += film * uTreble * 0.075;
+  col += film * uBeat * 0.22;
+  col += vec3(0.34, 0.14, 0.82) * uBeat * 0.14;
+  col += vec3(0.75, 0.88, 1.0) * uBeat * 0.09;
+  col *= mix(0.68, 1.0, smoothstep(-0.28, 0.28, vDisplacement));
 
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>

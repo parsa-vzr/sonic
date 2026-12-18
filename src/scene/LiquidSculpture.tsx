@@ -38,6 +38,8 @@ export function LiquidSculpture({ engine }: { engine: AudioEngine }) {
         2.5,
         delta,
       );
+      const scale = 1.34 + frame.beat * 0.13 + frame.bass * 0.05;
+      group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, scale, 12, delta));
     }
   });
 
