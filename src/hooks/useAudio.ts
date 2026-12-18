@@ -80,6 +80,7 @@ export function useAudio() {
           peaks: null,
           bpm: null,
           key: null,
+          mood: null,
         });
         lastReported.current = -1;
         setPlayhead({ time: 0, fraction: 0 });
@@ -103,6 +104,7 @@ export function useAudio() {
                   peaks: event.data.peaks,
                   bpm: event.data.bpm,
                   key: event.data.key,
+                  mood: event.data.mood,
                 }
               : current,
           );

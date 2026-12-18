@@ -1,8 +1,10 @@
 /**
- * Off-main-thread track analysis: waveform peaks, tempo and musical key.
+ * Off-main-thread track analysis: waveform peaks, tempo, key and mood.
  * Runs once per loaded file. The main thread transfers a downsampled mono
- * buffer here and gets back three tiny values/arrays.
+ * buffer here and gets back a few tiny values/arrays.
  */
+
+import type { Mood } from '../types';
 
 interface Request {
   samples: Float32Array;
@@ -12,6 +14,7 @@ interface Response {
   peaks: Float32Array;
   bpm: number | null;
   key: string | null;
+  mood: Mood;
 }
 
 const scope = self as unknown as {
@@ -42,7 +45,10 @@ function computePeaks(samples: Float32Array, count: number): Float32Array {
   return peaks;
 }
 
-function estimateBpm(samples: Float32Array, sampleRate: number): number | null {
+function estimateBpm(
+  samples: Float32Array,
+  sampleRate: number,
+): { bpm: number | null; energy: number } {
   const frame = 1024;
   const hop = 512;
   const fps = sampleRate / hop;
@@ -52,7 +58,7 @@ function estimateBpm(samples: Float32Array, sampleRate: number): number | null {
     for (let j = 0; j < frame; j++) sum += samples[i + j] * samples[i + j];
     energies.push(Math.sqrt(sum / frame));
   }
-  if (energies.length < 32) return null;
+  if (energies.length < 32) return { bpm: null, energy: 0 };
 
   const flux = new Float32Array(energies.length);
   let mean = 0;
@@ -66,23 +72,48 @@ function estimateBpm(samples: Float32Array, sampleRate: number): number | null {
   const std = Math.sqrt(variance / flux.length) || 1;
   for (let i = 0; i < flux.length; i++) flux[i] = (flux[i] - mean) / std;
 
-  let best = -Infinity;
-  let bestBpm = 0;
-  for (let bpm = 60; bpm <= 180; bpm += 0.5) {
+  const scoreAt = (bpm: number): number => {
     const lag = Math.round((60 / bpm) * fps);
-    if (lag < 1 || lag >= flux.length - 1) continue;
+    if (lag < 1 || lag >= flux.length - 1) return -Infinity;
     let sum = 0;
     const count = flux.length - lag;
     for (let i = 0; i < count; i++) sum += flux[i] * flux[i + lag];
     // Mild preference for tempos near the centre of the search range.
     const weight = 1 - 0.12 * Math.abs(bpm - 120) / 120;
-    const score = (sum / count) * weight;
+    return (sum / count) * weight;
+  };
+
+  let best = -Infinity;
+  let bestBpm = 0;
+  for (let bpm = 60; bpm <= 180; bpm += 0.5) {
+    const score = scoreAt(bpm);
     if (score > best) {
       best = score;
       bestBpm = bpm;
     }
   }
-  return best > 0.06 ? Math.round(bestBpm) : null;
+  // Onset autocorrelation often locks onto half-tempo. Prefer the octave up
+  // when it explains the signal almost as well.
+  const doubled = bestBpm * 2;
+  if (doubled <= 180 && scoreAt(doubled) > best * 0.88) bestBpm = doubled;
+
+  const energy = energies.reduce((sum, value) => sum + value, 0) / energies.length;
+  return { bpm: best > 0.06 ? Math.round(bestBpm) : null, energy };
+}
+
+function classifyMood(
+  bpm: number | null,
+  energy: number,
+  brightness: number,
+  bassRatio: number,
+): Mood {
+  const tempo = bpm ?? 100;
+  // Fast, loud and bass-heavy reads as phonk; bright/upbeat reads as neon;
+  // slow or soft tracks drift into a dreamy world.
+  if (tempo >= 124 && energy > 0.09 && bassRatio > 0.42) return 'phonk';
+  if (tempo >= 104 && brightness > 0.11) return 'neon';
+  if (tempo < 98 || energy < 0.09 || brightness < 0.09) return 'dream';
+  return 'neon';
 }
 
 function fft(real: Float32Array, imag: Float32Array): void {
@@ -125,15 +156,22 @@ function fft(real: Float32Array, imag: Float32Array): void {
   }
 }
 
-function estimateKey(samples: Float32Array, sampleRate: number): string | null {
+function analyzeSpectrum(
+  samples: Float32Array,
+  sampleRate: number,
+): { key: string | null; brightness: number; bassRatio: number } {
   const size = 4096;
-  if (samples.length < size) return null;
+  if (samples.length < size) return { key: null, brightness: 0, bassRatio: 0 };
   const chroma = new Float32Array(12);
   const real = new Float32Array(size);
   const imag = new Float32Array(size);
   const step = Math.max(size, Math.floor(samples.length / 110));
 
   let frames = 0;
+  let weightedFrequency = 0;
+  let totalMagnitude = 0;
+  let lowMagnitude = 0;
+  let highMagnitude = 0;
   for (let start = 0; start + size <= samples.length; start += step) {
     for (let i = 0; i < size; i++) {
       real[i] = samples[start + i] * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (size - 1)));
@@ -148,14 +186,22 @@ function estimateKey(samples: Float32Array, sampleRate: number): string | null {
       const pitch = 69 + 12 * Math.log2(freq / 440);
       const classIndex = ((Math.round(pitch) % 12) + 12) % 12;
       chroma[classIndex] += magnitude;
+      weightedFrequency += freq * magnitude;
+      totalMagnitude += magnitude;
+      if (freq < 220) lowMagnitude += magnitude;
+      else highMagnitude += magnitude;
     }
     frames++;
   }
-  if (!frames) return null;
+  if (!frames) return { key: null, brightness: 0, bassRatio: 0 };
+
+  const brightness = totalMagnitude > 0 ? weightedFrequency / totalMagnitude / 5000 : 0;
+  const bassRatio =
+    lowMagnitude + highMagnitude > 0 ? lowMagnitude / (lowMagnitude + highMagnitude) : 0;
 
   let peak = 0;
   for (let i = 0; i < 12; i++) peak = Math.max(peak, chroma[i]);
-  if (peak <= 0) return null;
+  if (peak <= 0) return { key: null, brightness, bassRatio };
   for (let i = 0; i < 12; i++) chroma[i] /= peak;
 
   let bestScore = -Infinity;
@@ -182,13 +228,15 @@ function estimateKey(samples: Float32Array, sampleRate: number): string | null {
       }
     }
   }
-  return `${NOTES[root]} ${minor ? 'Minor' : 'Major'}`;
+  const key = `${NOTES[root]} ${minor ? 'Minor' : 'Major'}`;
+  return { key, brightness, bassRatio };
 }
 
 scope.onmessage = (event: MessageEvent<Request>) => {
   const { samples, sampleRate } = event.data;
   const peaks = computePeaks(samples, 1400);
-  const bpm = estimateBpm(samples, sampleRate);
-  const key = estimateKey(samples, sampleRate);
-  scope.postMessage({ peaks, bpm, key }, [peaks.buffer]);
+  const { bpm, energy } = estimateBpm(samples, sampleRate);
+  const { key, brightness, bassRatio } = analyzeSpectrum(samples, sampleRate);
+  const mood = classifyMood(bpm, energy, brightness, bassRatio);
+  scope.postMessage({ peaks, bpm, key, mood }, [peaks.buffer]);
 };
