@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BassPulse } from './components/ui/BassPulse';
 import { DancingCharacter } from './components/ui/DancingCharacter';
 import { PlayerBar } from './components/ui/PlayerBar';
 import { TopBar } from './components/ui/TopBar';
@@ -53,6 +54,7 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_38%,rgba(64,36,140,0.34),transparent_58%),radial-gradient(ellipse_at_82%_88%,rgba(10,86,128,0.2),transparent_55%),radial-gradient(ellipse_at_12%_92%,rgba(120,24,110,0.14),transparent_50%)]" />
 
       <Scene engine={audio.engine} mood={audio.track?.mood ?? null} />
+      <BassPulse engine={audio.engine} />
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
       <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_180px_70px_rgba(0,0,0,0.8)]" />

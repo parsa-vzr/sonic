@@ -130,7 +130,7 @@ export function DancingCharacter({ engine, mood }: { engine: AudioEngine; mood: 
       if (blink < 0) blink = 2.5 + Math.random() * 3;
 
       if (root.current) {
-        root.current.style.transform = `translate3d(0, ${(-bounce * 18 - frame.level * 7).toFixed(2)}px, 0) scale(${(1 + bounce * 0.14 + frame.bass * 0.06).toFixed(3)}) rotate(${(Math.sin(phase * 2) * (4 + frame.beat * 10)).toFixed(2)}deg)`;
+        root.current.style.transform = `translate3d(0, ${(-bounce * (18 + frame.sub * 22) - frame.level * 7).toFixed(2)}px, 0) scale(${(1 + bounce * 0.14 + frame.sub * 0.12 + frame.bass * 0.06).toFixed(3)}) rotate(${(Math.sin(phase * 2) * (4 + frame.beat * 10 + frame.sub * 8)).toFixed(2)}deg)`;
       }
       const swing = 35 + bounce * 55 + frame.mid * 25;
       parts.current.body?.setAttribute('transform', `rotate(${(Math.sin(phase) * 7).toFixed(2)} 60 70)`);
