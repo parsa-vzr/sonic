@@ -2,9 +2,12 @@ import { useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { AudioEngine } from '../audio/AudioEngine';
+import type { Mood } from '../types';
 import { AudioSampler } from './AudioSampler';
 import { DustField } from './DustField';
 import { LiquidSculpture } from './LiquidSculpture';
+import { ReactiveWorld } from './ReactiveWorld';
+import { Shockwave } from './Shockwave';
 
 function supportsWebGL(): boolean {
   try {
@@ -26,7 +29,7 @@ function WebGLFallback() {
   );
 }
 
-export function Scene({ engine }: { engine: AudioEngine }) {
+export function Scene({ engine, mood }: { engine: AudioEngine; mood: Mood | null }) {
   const webgl = useMemo(supportsWebGL, []);
   if (!webgl) return <WebGLFallback />;
 
@@ -38,7 +41,9 @@ export function Scene({ engine }: { engine: AudioEngine }) {
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <AudioSampler engine={engine} />
+        <ReactiveWorld engine={engine} mood={mood} />
         <LiquidSculpture engine={engine} />
+        <Shockwave engine={engine} />
         <DustField engine={engine} />
         <OrbitControls
           enablePan={false}
