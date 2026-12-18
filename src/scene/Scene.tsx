@@ -37,7 +37,7 @@ export function Scene({ engine, mood }: { engine: AudioEngine; mood: Mood | null
     <div className="absolute inset-0">
       <Canvas
         dpr={[1, 1.75]}
-        camera={{ position: [0, 0, 5.4], fov: 42, near: 0.1, far: 100 }}
+        camera={{ position: [0, 0, 6.3], fov: 42, near: 0.1, far: 100 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <AudioSampler engine={engine} />
@@ -48,8 +48,8 @@ export function Scene({ engine, mood }: { engine: AudioEngine; mood: Mood | null
         <OrbitControls
           enablePan={false}
           enableZoom
-          minDistance={3.8}
-          maxDistance={8}
+          minDistance={4.4}
+          maxDistance={9}
           enableDamping
           dampingFactor={0.06}
           autoRotate
