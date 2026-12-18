@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { DancingCharacter } from './components/ui/DancingCharacter';
 import { PlayerBar } from './components/ui/PlayerBar';
 import { TopBar } from './components/ui/TopBar';
 import { UploadZone } from './components/ui/UploadZone';
@@ -51,7 +52,7 @@ export default function App() {
     <main className="relative h-[100dvh] w-full overflow-hidden bg-ink text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_48%_38%,rgba(64,36,140,0.34),transparent_58%),radial-gradient(ellipse_at_82%_88%,rgba(10,86,128,0.2),transparent_55%),radial-gradient(ellipse_at_12%_92%,rgba(120,24,110,0.14),transparent_50%)]" />
 
-      <Scene engine={audio.engine} />
+      <Scene engine={audio.engine} mood={audio.track?.mood ?? null} />
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
       <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_180px_70px_rgba(0,0,0,0.8)]" />
@@ -73,6 +74,8 @@ export default function App() {
       ) : (
         <UploadZone onFile={(file) => void load(file)} error={audio.error} />
       )}
+
+      {audio.track?.mood && <DancingCharacter engine={audio.engine} mood={audio.track.mood} />}
 
       {audio.track && audio.error && (
         <div className="pointer-events-none absolute left-1/2 top-24 z-30 -translate-x-1/2 rounded-full border border-rose-300/20 bg-rose-500/10 px-4 py-2 text-[12px] text-rose-200/90 backdrop-blur-xl">
