@@ -1,4 +1,5 @@
 # Sonic
+<img width="100%" height="auto" alt="app-preview" src="https://github.com/user-attachments/assets/1676e7df-dcc6-46ba-ab3b-ee2c6aaaebd3" />
 
 A single-page, audio-reactive 3D liquid sculpture built with Vite, React, TypeScript, React Three Fiber, custom GLSL and the Web Audio API.
 
