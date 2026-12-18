@@ -9,6 +9,7 @@ void main() {
 export const worldFragment = /* glsl */ `
 uniform float uTime;
 uniform float uBass;
+uniform float uSub;
 uniform float uMid;
 uniform float uTreble;
 uniform float uLevel;
@@ -48,7 +49,7 @@ void main() {
   float field = clouds * 0.65 + waves * 0.35;
 
   vec3 col = vec3(0.003, 0.003, 0.010);
-  col = mix(col, uColorA, smoothstep(0.12, 0.82, field) * (0.55 + uBass * 0.45));
+  col = mix(col, uColorA, smoothstep(0.12, 0.82, field) * (0.5 + uBass * 0.4 + uSub * 0.35));
   col = mix(col, uColorB, pow(max(field, 0.0), 2.2) * (0.22 + uMid * 0.4));
   col = mix(col, uColorC, smoothstep(0.35, 1.0, dir.y) * 0.16);
 
@@ -60,11 +61,14 @@ void main() {
   float starShape = pow(max(0.0, 1.0 - length(fract(grid) - 0.5) * 2.0), 9.0);
   col += vec3(0.75, 0.88, 1.0) * step(0.996, starHash) * starShape * (0.5 + uTreble * 2.0);
 
-  float radius = uShock * 1.45;
+  float radius = uShock * (1.45 + uSub * 0.7);
   float ring = exp(-pow((length(dir.xy) - radius) * 16.0, 2.0)) * max(0.0, 1.0 - uShock / 1.2);
-  col += mix(uColorB, uColorC, 0.5) * ring * (0.5 + uBass * 1.2);
+  col += mix(uColorB, uColorC, 0.5) * ring * (0.5 + uBass * 1.2 + uSub * 0.8);
 
-  col *= 1.0 + uBeat * 0.35 + uBass * 0.25 + uLevel * 0.1;
+  float bassBloom = exp(-pow(length(dir.xy) * 1.7, 2.0)) * uSub * 0.22;
+  col += mix(uColorB, vec3(1.0), 0.25) * bassBloom;
+
+  col *= 1.0 + uBeat * 0.35 + uBass * 0.25 + uSub * 0.28 + uLevel * 0.1;
 
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>

@@ -52,6 +52,7 @@ float snoise(vec3 v) {
 export const liquidVertex = /* glsl */ `
 uniform float uTime;
 uniform float uBass;
+uniform float uSub;
 uniform float uMid;
 uniform float uTreble;
 uniform float uLevel;
@@ -74,8 +75,10 @@ float displace(vec3 dir, float t) {
   float a1 = 0.075 + uBass * 0.145 + uBeat * 0.05;
   float a2 = 0.022 + uMid * 0.07;
   float a3 = 0.004 + uTreble * 0.015;
+  float breath = sin(dir.y * 3.4 - t * 1.7 + n1 * 1.4);
   return n1 * a1 + n2 * a2 + n3 * a3
        + ripple * (0.005 + uBeat * 0.02)
+       + breath * (0.015 + uSub * 0.15 + uBass * 0.03)
        + uLevel * 0.035;
 }
 
@@ -113,6 +116,7 @@ void main() {
 export const liquidFragment = /* glsl */ `
 uniform float uTime;
 uniform float uBass;
+uniform float uSub;
 uniform float uTreble;
 uniform float uLevel;
 uniform float uBeat;
@@ -171,10 +175,12 @@ void main() {
   vec3 rimColor = mix(vec3(0.36, 0.12, 0.92), vec3(0.08, 0.92, 1.0), smoothstep(0.15, 1.0, fresnel));
   col += rimColor * fresnel * (0.58 + uBeat * 1.15 + uLevel * 0.4);
   col += film * uTreble * 0.075;
-  col += film * uBeat * 0.22;
+  col += film * uBeat * 0.22 + film * uSub * 0.08;
   col += vec3(0.34, 0.14, 0.82) * uBeat * 0.14;
   col += vec3(0.75, 0.88, 1.0) * uBeat * 0.09;
+  col += vec3(0.45, 0.20, 0.90) * uSub * 0.05;
   col *= mix(0.68, 1.0, smoothstep(-0.28, 0.28, vDisplacement));
+  col *= 1.0 + uSub * 0.1;
 
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>

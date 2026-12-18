@@ -22,6 +22,7 @@ export function ReactiveWorld({ engine, mood }: { engine: AudioEngine; mood: Moo
     () => ({
       uTime: { value: 0 },
       uBass: { value: 0 },
+      uSub: { value: 0 },
       uMid: { value: 0 },
       uTreble: { value: 0 },
       uLevel: { value: 0 },
@@ -47,6 +48,7 @@ export function ReactiveWorld({ engine, mood }: { engine: AudioEngine; mood: Moo
 
     uniforms.uTime.value = state.clock.elapsedTime;
     uniforms.uBass.value = frame.bass;
+    uniforms.uSub.value = frame.sub;
     uniforms.uMid.value = frame.mid;
     uniforms.uTreble.value = frame.treble;
     uniforms.uLevel.value = frame.level;

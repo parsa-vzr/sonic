@@ -12,6 +12,7 @@ export function LiquidSculpture({ engine }: { engine: AudioEngine }) {
     () => ({
       uTime: { value: 0 },
       uBass: { value: 0 },
+      uSub: { value: 0 },
       uMid: { value: 0 },
       uTreble: { value: 0 },
       uLevel: { value: 0 },
@@ -25,6 +26,7 @@ export function LiquidSculpture({ engine }: { engine: AudioEngine }) {
     const frame = engine.frame;
     uniforms.uTime.value = state.clock.elapsedTime;
     uniforms.uBass.value = frame.bass;
+    uniforms.uSub.value = frame.sub;
     uniforms.uMid.value = frame.mid;
     uniforms.uTreble.value = frame.treble;
     uniforms.uLevel.value = frame.level;
@@ -38,8 +40,8 @@ export function LiquidSculpture({ engine }: { engine: AudioEngine }) {
         2.5,
         delta,
       );
-      const scale = 1.34 + frame.beat * 0.13 + frame.bass * 0.05;
-      group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, scale, 12, delta));
+      const scale = 1.3 + frame.sub * 0.14 + frame.beat * 0.1 + frame.bass * 0.03;
+      group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, scale, 14, delta));
     }
   });
 

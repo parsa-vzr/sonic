@@ -22,9 +22,10 @@ export function Shockwave({ engine }: { engine: AudioEngine }) {
       const age = elapsed.current - i * 0.14;
       mesh.visible = age >= 0 && age < 0.95;
       if (!mesh.visible) continue;
-      mesh.scale.setScalar(1.22 + age * 1.7);
+      const sub = engine.frame.sub;
+      mesh.scale.setScalar(1.22 + age * (1.7 + sub * 1.4));
       mesh.quaternion.copy(state.camera.quaternion);
-      material.opacity = (1 - age / 0.95) ** 2 * (0.22 + engine.frame.beat * 0.28);
+      material.opacity = (1 - age / 0.95) ** 2 * (0.2 + engine.frame.beat * 0.3 + sub * 0.35);
     }
   });
 
